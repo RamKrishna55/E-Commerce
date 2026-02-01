@@ -1,0 +1,24 @@
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <div>
+        <a href="/products" class="navbar-brand ">Shopping App</a>
+        <%if(currentUser && currentUser.role==='seller'){%>
+          <a href="/product/new" class="text-black text-decoration-none">New</a>
+          
+        <%}%>
+      </div>
+      <div class="d-flex" role="search">
+        <% if(!currentUser){ %>
+          <a href="/login" class="nav-link mx-2">Login</a>
+
+        <% } else{ %>
+          <a href="#" class="nav-link">Hello,<%=currentUser.username%></a>
+          <a href="/user/cart" class="nav-link mx-2">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <sup><span class="badge bg-danger"><%=currentUser.cart.length%></span></sup>
+          </a>
+          <a href="/logout" class="nav-link mx-2">Logout</a>  
+        <% } %>
+      </div>
+    </div>
+  </nav>

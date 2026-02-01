@@ -1,0 +1,45 @@
+<% layout('layouts/boilerplates')%>
+<%- include('../partials/navbar')%>
+<%- include('../partials/flash')%>
+
+
+    <div class="row">
+        <% for(let item of products){ %>
+            <div class="col-lg-4 mt-3">
+                <div class="card shadow mx-auto position-relative" style="width: 18rem;">
+                    <img src="<%=item.img%>" class="card-img-top" alt="item image">
+                    <span class="badge rounded-pill bg-light text-dark w-25 position-absolute translate-middle-y" style="top: 51%;left: 5%;"><%=item.avgRating%> &star; | <%=item.reviews.length%></span>
+                    <div class="card-body">
+                      <h5 class="card-title d-flex justify-content-between align-item-center">
+                          <span><%=item.name%></span>
+                          <span class="btn like-btn"product-id="<%=item._id%>">
+                                <% if(currentUser && currentUser.wishList && currentUser.wishList.includes(item._id.toString())) { %>
+                                    <i class="fas fa-heart"></i>
+                                <% } else { %>
+                                    <i class="far fa-heart"></i>
+                                <% } %>
+                            
+                            </span>
+                        </h5>
+                                <!-- <h5 class="card-title">₹<%=item.price%></h5> -->
+                                <p class="card-text"><%=item.desc%></p>
+                                <% if(item.reviews.length){%>
+                                    <p class="text-muted"><%=item.reviews.length%> reviews</p>
+                                    
+                                    <%}else{%>
+                                        <p class="text-muted">No review</p>
+                                        
+                                        <%}%>
+                                    <h6 class="card-title"><span class="fw-lighter fs-6 text-decoration-line-through" >Rs.<%=item.price*2%></span> <%=item.price%><span class="fw-light fs-6 text-warning">{50% off}</span> </h6>
+                                    <a href="products/<%=item._id %>" class="btn btn-info btn-sm">View</a>
+                      <%if(currentUser && currentUser.role==='seller'){%>
+                        <form  class="d-inline-block" action="/products/<%=item._id%>?_method=DELETE" method="POST">
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                        <%}%> 
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+  <script src="/public/js/common.js"></script>  
